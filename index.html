@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263b35"><link rel="manifest" href="manifest.webmanifest">
+<title>Мой новый этап — 2027</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">МОЙ НОВЫЙ ЭТАП <span>2027</span></div><div class="sub">Личный и семейный финансовый планер</div></header>
+<nav>
+<button class="tab active" data-tab="overview">Обзор</button><button class="tab" data-tab="transactions">Операции</button><button class="tab" data-tab="budget">Бюджет</button><button class="tab" data-tab="goals">Цели</button>
+</nav>
+<main>
+<section id="overview" class="page active">
+<h1>Финансовая картина</h1>
+<div class="cards">
+ <article class="metric"><small>Доходы</small><strong id="income">0 ₽</strong></article>
+ <article class="metric"><small>Расходы</small><strong id="expense">0 ₽</strong></article>
+ <article class="metric"><small>Остаток</small><strong id="balance">0 ₽</strong></article>
+</div>
+<article class="panel"><h2>Импорт банковской выписки</h2>
+<p>Выберите CSV-файл, выгруженный из интернет-банка. Файл обрабатывается в этом браузере и не отправляется на сервер.</p>
+<label class="filepick">Выбрать CSV-файл<input id="file" type="file" accept=".csv,text/csv"></label>
+<div id="importStatus" class="muted" aria-live="polite">Пока нет загруженных операций.</div>
+<div id="preview"></div>
+</article>
+<article class="panel"><h2>Последние операции</h2><div id="recent" class="empty">Операций пока нет. Загрузите CSV-выписку.</div></article>
+</section>
+<section id="transactions" class="page">
+<h1>Операции</h1>
+<div class="toolbar"><input id="filter" placeholder="Поиск по описанию или категории"><select id="typeFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select></div>
+<div id="transactionList" class="panel empty">Операций пока нет.</div>
+</section>
+<section id="budget" class="page">
+<h1>Месячный бюджет</h1><article class="panel"><p>Укажите план расходов по категориям. Фактические суммы рассчитываются по импортированным операциям за текущий месяц.</p>
+<div id="budgetRows"></div><button id="addBudget" class="secondary">Добавить категорию</button><div class="total" id="budgetTotal"></div></article>
+</section>
+<section id="goals" class="page">
+<h1>Накопления и цели</h1><article class="panel"><div class="formrow"><input id="goalName" placeholder="Название цели"><input id="goalTarget" type="number" min="1" placeholder="Сумма, ₽"><button id="addGoal">Добавить</button></div><div id="goalList" class="empty">Целей пока нет.</div></article>
+</section>
+<footer>Данные сохраняются только в памяти браузера на этом устройстве. Это ранняя версия: перед хранением реальных банковских данных потребуется добавить шифрование и защищённую резервную копию.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
